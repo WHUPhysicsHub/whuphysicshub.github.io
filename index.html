@@ -1,6 +1,31 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhysHub · 珞珈格致 | 课程目录</title>  <script type="module" crossorigin src="./index-rJC1LDdx.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-BSTJSn9n.css">
-</head>
-<body><div id="root"></div></body></html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>PhysHub · 珞珈格致</title>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3f8f5;color:#143d32;font:16px/1.7 system-ui,sans-serif}
+main{width:min(85%,450px)}b{letter-spacing:1px;color:#176b50}h1{font-size:26px}p{color:#476257}
+button{background:#176b50;color:white;border:0;padding:10px 22px;border-radius:10px;font:inherit;cursor:pointer}
+</style>
+<main><b>PhysHub · 珞珈格致</b><h1 id="status">正在连接学习平台…</h1>
+<p id="message">正在验证内测站地址，随后将自动进入。</p>
+<button hidden onclick="location.reload()">重新连接</button><noscript>请启用 JavaScript 后访问。</noscript></main>
+<script type="module">
+const {origin,key}={"origin":"https://w21nkp-ip-142-249-39-101-free.tunnelmole.net","key":"MCowBQYDK2VwAyEAao9jTs1fwquFjOvPE0zXb8guT049gTlAgTKslhVIaKU="};
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+try {
+ const nonce=crypto.getRandomValues(new Uint8Array(16));
+ const target=origin+"/api/entry/"+Array.from(nonce,b=>b.toString(16).padStart(2,"0")).join("");
+ const pub=await crypto.subtle.importKey("spki",bytes(key),"Ed25519",false,["verify"]);
+ const resp=await fetch(target,{cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(12000)});
+ if(!resp.ok||!await crypto.subtle.verify("Ed25519",pub,bytes((await resp.text()).trim()),new TextEncoder().encode(target))) throw Error();
+ location.replace(origin+"/"+location.hash);
+} catch {
+ document.querySelector("#status").textContent="暂时无法连接内测站";
+ document.querySelector("#message").textContent="请检查网络，使用新版浏览器重试。内测电脑休眠或网络切换期间，访问可能暂时中断。";
+ document.querySelector("button").hidden=false;
+}
+</script>
+</html>
